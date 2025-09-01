@@ -1,0 +1,54 @@
+/* Paleta rosita */
+:root{
+  --rose-50:#fff1f2; --rose-200:#fecdd3; --rose-300:#f9a8d4;
+  --rose-400:#fb7185; --rose-500:#f43f5e; --ink:#4a3241;
+}
+
+body { color: var(--ink); background: #f7f7f9; }
+
+.hero-rose{
+  background: linear-gradient(135deg, #f472b6, #ec4899, #db2777);
+  color:#fff;
+}
+
+/* ---- Flip Cards compactas ---- */
+.flip-card { perspective: 1200px; cursor: pointer; }
+.flip-inner{
+  position: relative;
+  width: 100%;
+  min-height: var(--card-h, 240px);   /* ajustable por card */
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1);
+  border-radius: 14px;
+}
+.flip-card.is-flipped .flip-inner{ transform: rotateY(180deg); }
+
+.flip-face{
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flip-front{ padding: .75rem; text-align: center; }
+.flip-back{ transform: rotateY(180deg); padding: .75rem; }
+
+/* Canvas */
+.canvas-wrap{
+  background: #fff;
+  border: 1px dashed var(--rose-300);
+  border-radius: 12px;
+  padding: 10px;
+}
+canvas{ display:block; max-width:100%; height:auto; background:#fff; }
+
+/* Tono rosita para títulos */
+.text-rose{ color: var(--rose-500) !important; }
+
+/* Ajustes responsivos ligeros */
+@media (min-width: 992px){
+  .flip-inner{ min-height: calc(var(--card-h, 240px) + 10px); }
+}
